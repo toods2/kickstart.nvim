@@ -761,7 +761,13 @@ do
     -- rust_analyzer = {},
 
     stylua = {}, -- Used to format Lua code
-    r_language_server = {},
+
+    -- always use cwd for r_language_server
+    r_language_server = {
+      root_dir = function(_, on_dir)
+        on_dir(vim.fn.getcwd())
+      end,
+    },
 
     -- Special Lua Config, as recommended by neovim help docs
     lua_ls = {
