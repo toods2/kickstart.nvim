@@ -41,10 +41,14 @@ map('n', '<leader><CR>', repl.send_paragraph, { desc = 'Send paragraph to REPL' 
 map('v', '<leader><CR>', repl.send_visual, { desc = 'Send selection to REPL' })
 map('n', '<leader>rf', repl.send_file, { desc = 'Send file to REPL' })
 map('n', '<leader>rt', repl.toggle_repl, { desc = 'Toggle REPL window' })
-map('t', '<leader>rt', function()
-    local esc = vim.api.nvim_replace_termcodes('<C-\\><C-n>', true, false, true)
-    vim.api.nvim_feedkeys(esc, 'n', false)
-    vim.schedule(repl.toggle_repl)
-end, { desc = 'Toggle from REPL window' })
+map(
+    't', '<leader>rt',
+    function()
+        local esc = vim.api.nvim_replace_termcodes('<C-\\><C-n>', true, false, true)
+        vim.api.nvim_feedkeys(esc, 'n', false)
+        vim.schedule(repl.toggle_repl)
+    end,
+    { desc = 'Toggle from REPL window' }
+)
 map('n', '<leader>rr', repl.restart_repl, { desc = 'Restart REPL' })
 map('n', 'gxc', repl.send_operator, { desc = 'Send motion to REPL' })
