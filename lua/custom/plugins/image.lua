@@ -5,6 +5,7 @@ vim.pack.add { 'https://github.com/3rd/image.nvim'  }
 
 require('image').setup({
   backend = 'kitty',
+  kitty_method = 'normal',
   processor = 'magick_cli',
   integrations = {
     markdown = {
